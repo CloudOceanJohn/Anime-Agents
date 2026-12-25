@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#6366F1"/>
+      <stop offset="50%" stop-color="#8B5CF6"/>
+      <stop offset="100%" stop-color="#EC4899"/>
+    </linearGradient>
+    <linearGradient id="star" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FEF08A"/>
+      <stop offset="100%" stop-color="#F59E0B"/>
+    </linearGradient>
+  </defs>
+  <rect x="12" y="12" width="104" height="104" rx="26" fill="url(#bg)"/>
+  <rect x="17" y="17" width="94" height="94" rx="21" fill="none" stroke="#FFFFFF" stroke-opacity="0.35" stroke-width="2.5"/>
+  <!-- Stylized anime cat/office building silhouette -->
+  <path d="M36 52 L44 30 L56 44 L72 44 L84 30 L92 52 L92 90 C92 94 89 97 85 97 L43 97 C39 97 36 94 36 90 Z" fill="#FFFFFF" fill-opacity="0.96"/>
+  <!-- Cute heterochromia eyes -->
+  <circle cx="52" cy="68" r="6.5" fill="#EC4899"/>
+  <circle cx="50" cy="66" r="2.2" fill="#FFFFFF"/>
+  <circle cx="76" cy="68" r="6.5" fill="#F59E0B"/>
+  <circle cx="74" cy="66" r="2.2" fill="#FFFFFF"/>
+  <!-- :3 cat mouth -->
+  <path d="M58 78 Q61 82 64 78 Q67 82 70 78" fill="none" stroke="#4C1D95" stroke-width="3" stroke-linecap="round"/>
+  <!-- Glowing 4-point Gemini star accent -->
+  <path d="M96 24 L99 32 L107 35 L99 38 L96 46 L93 38 L85 35 L93 32 Z" fill="url(#star)" stroke="#FFFFFF" stroke-width="1.5"/>
+</svg>

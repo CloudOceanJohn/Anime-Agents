@@ -1,0 +1,18 @@
+{
+  "name": "agy-anime-office",
+  "displayName": "AGY-Anime-Agents",
+  "version": "1.0.0",
+  "description": "AGY-Anime-Agents — 原生 Google Antigravity 二次元多 AI 监工大厂总部（Antigravity / Codex / Claude Code / DeepSeek）：Hooks+SSE 毫秒级工具动作联动（读代码/改代码/跑终端/等同意）、近 12h 最活跃子代理 JOJO 替身特效（ゴゴゴ）、手绘玻璃 KPI 看板、零卡墙物理寻路与 npx 一键启动。",
+  "logo": "assets/logo.png",
+  "author": {
+    "name": "CloudOceanJohn",
+    "url": "https://github.com/CloudOceanJohn/Anime-Agents"
+  },
+  "homepage": "https://github.com/CloudOceanJohn/Anime-Agents",
+  "repository": "https://github.com/CloudOceanJohn/Anime-Agents",
+  "suggestedPrompts": [
+    "打开 AGY-Anime-Agents 看看全机 AI 现在谁在搬砖、谁在讨论、谁在罢工",
+    "检查现在正在运行的 Codex 和 Antigravity 任务进度",
+    "进入角色工坊自定义二次元 AI 员工立绘和汇报口吻"
+  ]
+}

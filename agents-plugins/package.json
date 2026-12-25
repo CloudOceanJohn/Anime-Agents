@@ -1,0 +1,54 @@
+{
+  "name": "agy-anime-plugins",
+  "version": "1.0.0",
+  "private": false,
+  "type": "module",
+  "description": "AGY-Anime-Plugins (v1.0.0) — Original Google Antigravity MCP App sidebar plugin & zero-dependency npx multi-AI anime Big Tech HQ dashboard (Antigravity, Codex, Claude Code, DeepSeek).",
+  "keywords": [
+    "antigravity",
+    "antigravity-plugin",
+    "mcp-app",
+    "anime-agents",
+    "codex",
+    "claude-code",
+    "deepseek",
+    "npx"
+  ],
+  "homepage": "https://github.com/CloudOceanJohn/Anime-Agents/tree/main/agents-plugins",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/CloudOceanJohn/Anime-Agents.git",
+    "directory": "agents-plugins"
+  },
+  "license": "MIT",
+  "bin": {
+    "agy-anime-plugins": "bin/agy-anime-agents.mjs"
+  },
+  "files": [
+    "bin/",
+    "server/",
+    "dist/app.html",
+    "scripts/hook-recorder.mjs",
+    "skills/",
+    "assets/logo.png",
+    "plugin.json",
+    "mcp_config.json",
+    "hooks.json",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "build": "node scripts/build-ui.mjs",
+    "standalone": "node server/standalone.mjs",
+    "start": "node bin/agy-anime-agents.mjs",
+    "mcp": "node server/mcp-server.mjs",
+    "test:scan": "node -e \"import('./server/store.mjs').then(async ({OfficeStore}) => { const {scanOfficeState} = await import('./server/scanner.mjs'); console.log(JSON.stringify(scanOfficeState(new OfficeStore()).stats, null, 2)); })\""
+  },
+  "devDependencies": {
+    "@modelcontextprotocol/ext-apps": "^1.0.1",
+    "esbuild": "^0.25.0"
+  }
+}
