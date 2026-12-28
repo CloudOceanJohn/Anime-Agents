@@ -466,11 +466,31 @@ export function renderFloatingBottomToolbar(state, getSprite) {
         ` : `
           <span class="ws-readonly-pill" title="使用 CLI 打印的 ?token= 链接打开即可解锁启动员工与真终端功能">👀 只读</span>
         `}
-        <button class="ws-ft-btn ${state.radioPlaying ? 'active' : ''}" id="btn-toggle-radio" title="开关办公室程序化电台">
-          ${state.radioPlaying
-            ? '<span class="ws-eq"><i></i><i></i><i></i><i></i><i></i></span>'
-            : '📻'}
-        </button>
+        ${(() => {
+          const rs = state.radioStatus || {
+            playing: Boolean(state.radioPlaying),
+            awaitingGesture: false,
+            mood: state.v2?.v2Settings?.radioMood || 'auto',
+            moodShortLabel: '☀️ Lo-Fi',
+            seed: state.v2?.v2Settings?.radioSeed || 'ANIME-HQ-2026',
+          };
+          const moodChip = rs.mood === 'auto' ? `✨ ${rs.moodShortLabel}` : rs.moodShortLabel;
+          const playTitle = rs.playing
+            ? '暂停办公室程序化 BGM'
+            : (rs.awaitingGesture ? 'BGM 已记住开启：点击页面任意处自动续播' : '开启办公室程序化 BGM 电台');
+          return `
+            <div class="ws-radio-widget ${rs.playing ? 'is-playing' : ''} ${rs.awaitingGesture ? 'is-armed' : ''}" id="ws-radio-widget">
+              <button class="ws-radio-play" id="btn-toggle-radio" title="${playTitle}">
+                ${rs.playing
+                  ? '<span class="ws-eq"><i></i><i></i><i></i><i></i><i></i></span>'
+                  : (rs.awaitingGesture ? '<span class="ws-radio-armed-dot"></span>📻' : '📻')}
+              </button>
+              <button class="ws-radio-mood" id="btn-cycle-radio-mood" title="点击切换电台氛围（Auto 模式自动感知大厂忙碌/审批/夜班）">${esc(moodChip)}</button>
+              <span class="ws-radio-seed" id="ws-radio-seed-txt" title="当前曲目种子码：${esc(rs.seed)}">${esc(rs.seed)}</span>
+              <button class="ws-radio-dice" id="btn-reroll-radio-seed" title="随机换一首新 BGM">🎲</button>
+            </div>
+          `;
+        })()}
         ${!readOnly ? `<button class="ws-ft-btn" id="btn-float-settings" title="打开工作台设置">⚙️</button>` : ''}
       </div>
     </div>
@@ -1212,16 +1232,17 @@ export function renderV2SettingsModal(state) {
           </div>
 
           <div class="ws-set-card">
-            <div class="ws-set-title">🎵 提醒音效 & 程序化办公室电台 (Office Radio)</div>
+            <div class="ws-set-title">🎵 提醒音效 & 程序化办公室电台 (Office Radio BGM)</div>
             <div class="ws-check-grid">
-              <label class="ws-check-lbl"><input type="checkbox" id="set-sound-enabled" ${s.soundEnabled ? 'checked' : ''} /> 开启权限询问/完工提醒音效</label>
+              <label class="ws-check-lbl"><input type="checkbox" id="set-sound-enabled" ${s.soundEnabled ? 'checked' : ''} /> 开启权限询问/完工提醒音效（自动闪避压低 BGM）</label>
               <label class="ws-check-lbl"><input type="checkbox" id="set-desktop-notif" ${s.desktopNotifications ? 'checked' : ''} /> 浏览器桌面弹窗通知</label>
+              <label class="ws-check-lbl"><input type="checkbox" id="set-radio-enabled" ${s.radioEnabled ? 'checked' : ''} /> 记住电台开关（刷新页面后首次交互自动续播）</label>
             </div>
             <div class="ws-form-grid" style="margin-top:8px;">
               <label class="ws-field">
-                <span>电台曲风</span>
+                <span>电台曲风（推荐 Auto 场景感知）</span>
                 <select class="ws-inp" id="set-radio-mood">
-                  ${RADIO_MOODS.map((m) => `<option value="${m.id}" ${s.radioMood === m.id ? 'selected' : ''}>${esc(m.label)}</option>`).join('')}
+                  ${RADIO_MOODS.map((m) => `<option value="${m.id}" ${(s.radioMood || 'auto') === m.id ? 'selected' : ''}>${esc(m.label)}</option>`).join('')}
                 </select>
               </label>
               <label class="ws-field">
@@ -1276,6 +1297,7 @@ export function renderFirstRunIntro(state, getSprite) {
         <div class="ws-intro-checks">
           <label class="ws-check-lbl"><input type="checkbox" id="intro-opt-hooks" checked /> 开启毫秒级 Hooks 实时动作气泡（写入 ~/.gemini/config/hooks.json）</label>
           <label class="ws-check-lbl"><input type="checkbox" id="intro-opt-mcp" checked /> 开启 Anime Office MCP（让员工能互相协同与装饰大厂）</label>
+          <label class="ws-check-lbl"><input type="checkbox" id="intro-opt-radio" checked /> 🎵 开启办公室程序化 BGM 电台（随大厂忙碌 / 审批 / 夜班自动切换氛围）</label>
         </div>
         <div class="ws-intro-actions">
           <button class="btn primary" id="btn-intro-start-tutorial">🎓 召唤真实 Gemini 猫娘向导带我逛逛</button>

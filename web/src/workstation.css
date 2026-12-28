@@ -589,15 +589,96 @@
 .wfl-opts-toggle:hover { color: #e2e8f0; }
 .wfl-opts-body { display: flex; flex-direction: column; gap: 6px; margin-top: 6px; }
 
-/* Animated Radio Equalizer (matches pixel-agents bottom-left radio bars) */
-.ws-eq { display: inline-flex; align-items: flex-end; gap: 2px; height: 14px; margin-right: 4px; }
-.ws-eq i { display: block; width: 3px; background: #818cf8; border-radius: 1px; animation: eqBounce 0.7s infinite ease-in-out alternate; }
+/* Animated Radio Equalizer & Compact "Now Playing" Mini Boombox Widget */
+.ws-eq { display: inline-flex; align-items: flex-end; gap: 2px; height: 14px; }
+.ws-eq i { display: block; width: 3px; background: #a5b4fc; border-radius: 1px; animation: eqBounce 0.65s infinite ease-in-out alternate; }
 .ws-eq i:nth-child(1) { height: 5px; animation-delay: 0s; }
 .ws-eq i:nth-child(2) { height: 11px; animation-delay: 0.14s; }
 .ws-eq i:nth-child(3) { height: 14px; animation-delay: 0.28s; }
 .ws-eq i:nth-child(4) { height: 8px; animation-delay: 0.42s; }
 .ws-eq i:nth-child(5) { height: 12px; animation-delay: 0.56s; }
 @keyframes eqBounce { from { transform: scaleY(0.35); } to { transform: scaleY(1); } }
+
+.ws-radio-widget {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  height: 36px;
+  padding: 0 5px;
+  border-radius: 10px;
+  background: rgba(30, 41, 59, 0.78);
+  border: 1px solid rgba(148, 163, 184, 0.24);
+  transition: border-color 0.2s, background 0.2s, box-shadow 0.2s;
+}
+.ws-radio-widget.is-playing {
+  background: linear-gradient(135deg, rgba(79, 70, 229, 0.34), rgba(124, 58, 237, 0.28));
+  border-color: rgba(167, 139, 250, 0.65);
+  box-shadow: 0 0 14px rgba(129, 140, 248, 0.28);
+}
+.ws-radio-widget.is-armed {
+  border-color: rgba(251, 191, 36, 0.62);
+}
+.ws-radio-play,
+.ws-radio-mood,
+.ws-radio-dice {
+  background: transparent;
+  border: none;
+  color: #e2e8f0;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 28px;
+  border-radius: 7px;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 0 6px;
+  white-space: nowrap;
+  transition: background 0.15s, color 0.15s;
+}
+.ws-radio-play { min-width: 30px; position: relative; }
+.ws-radio-play:hover,
+.ws-radio-mood:hover,
+.ws-radio-dice:hover {
+  background: rgba(148, 163, 184, 0.18);
+  color: #ffffff;
+}
+.ws-radio-mood {
+  font-size: 11px;
+  color: #cbd5e1;
+  padding: 0 6px;
+  border-left: 1px solid rgba(148, 163, 184, 0.18);
+  border-radius: 0 7px 7px 0;
+}
+.ws-radio-widget.is-playing .ws-radio-mood { color: #e0e7ff; }
+.ws-radio-seed {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 10px;
+  color: #94a3b8;
+  padding: 2px 6px;
+  border-radius: 6px;
+  background: rgba(15, 23, 42, 0.6);
+  max-width: 96px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.ws-radio-dice { font-size: 12px; padding: 0 5px; }
+.ws-radio-armed-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #fbbf24;
+  margin-right: 3px;
+  box-shadow: 0 0 6px #fbbf24;
+  animation: eqBounce 0.9s infinite alternate;
+}
+@container (max-width: 1080px) {
+  .ws-radio-seed { display: none; }
+}
+@container (max-width: 790px) {
+  .ws-radio-mood { display: none; }
+}
 
 /* ── Right-Edge Square Vertical AgentCardBar + `>` Hide Ribbon (exact pixel-agents Image 2!) ── */
 .ws-right-card-bar {

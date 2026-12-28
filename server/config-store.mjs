@@ -94,8 +94,8 @@ export const DEFAULT_V2_SETTINGS = {
   soundVolume: 0.6,
   desktopNotifications: true,
   radioEnabled: false,
-  radioMood: 'sunny', // 'sunny' | 'sunset' | 'cyber' | 'turbo'
-  radioVolume: 0.25,
+  radioMood: 'auto', // 'auto' | 'sunny' | 'sunset' | 'cyber' | 'turbo'
+  radioVolume: 0.28,
   radioSeed: 'ANIME-HQ-2026',
   introCompleted: false,
   hooksInstalled: false,

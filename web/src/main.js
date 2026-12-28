@@ -460,8 +460,38 @@ const state = {
   editingDirectory: null,
   charDraft: null,
   radioPlaying: false,
+  radioStatus: audioEngine.getStatus(),
   dismissedIntro: false,
 };
+
+function updateRadioWidgetInPlace(st) {
+  state.radioStatus = st;
+  state.radioPlaying = Boolean(st.playing);
+  const w = document.getElementById('ws-radio-widget');
+  if (!w) return;
+  w.classList.toggle('is-playing', Boolean(st.playing));
+  w.classList.toggle('is-armed', Boolean(st.awaitingGesture));
+  const playBtn = document.getElementById('btn-toggle-radio');
+  if (playBtn) {
+    playBtn.innerHTML = st.playing
+      ? '<span class="ws-eq"><i></i><i></i><i></i><i></i><i></i></span>'
+      : (st.awaitingGesture ? '<span class="ws-radio-armed-dot"></span>📻' : '📻');
+    playBtn.title = st.playing
+      ? '暂停办公室程序化 BGM'
+      : (st.awaitingGesture ? 'BGM 已记住开启：点击页面任意处自动续播' : '开启办公室程序化 BGM 电台');
+  }
+  const moodBtn = document.getElementById('btn-cycle-radio-mood');
+  if (moodBtn) {
+    moodBtn.textContent = st.mood === 'auto' ? `✨ ${st.moodShortLabel}` : st.moodShortLabel;
+  }
+  const seedEl = document.getElementById('ws-radio-seed-txt');
+  if (seedEl) {
+    seedEl.textContent = st.seed;
+    seedEl.title = `当前曲目种子码：${st.seed}`;
+  }
+}
+
+audioEngine.onChange((st) => updateRadioWidgetInPlace(st));
 
 // Autonomous Living Nav-Mesh, 4 Patrolling Q-Team Leads & Office Micro-Events Engine!
 // memberId -> { x, y, startX, startY, nodeId, facing, walking, moveDur, segmentStartAt, segmentEndAt, pathQueue, nextMoveAt, emote, atDesk, escortedUntil, bustedUntil, ... }
@@ -4851,13 +4881,54 @@ function applyPayload(data) {
   if (data.v2) {
     state.v2 = data.v2;
     const s = data.v2.v2Settings || {};
+    let lsRadio = null;
+    try {
+      const rawLs = localStorage.getItem('anime_radio_enabled');
+      if (rawLs === '1' || rawLs === '0') lsRadio = rawLs === '1';
+    } catch {}
+    const persistedRadio = typeof s.radioEnabled === 'boolean' ? s.radioEnabled : Boolean(lsRadio);
+    const desiredRadio = state.readOnly && lsRadio !== null ? lsRadio : persistedRadio;
+    const radioPrefChanged = state._syncedRadioEnabled !== desiredRadio;
+    state._syncedRadioEnabled = desiredRadio;
     audioEngine.configure({
       soundEnabled: s.soundEnabled,
       soundVolume: s.soundVolume,
-      radioMood: s.radioMood,
+      ...(radioPrefChanged ? { radioEnabled: desiredRadio } : {}),
+      radioMood: s.radioMood || 'auto',
       radioVolume: s.radioVolume,
       radioSeed: s.radioSeed,
     });
+    // Scene-aware Office Radio context (working / turbo / approval / error / time of day)
+    const floorMembers = (state.snapshot?.squads || []).flatMap((sq) => sq.members || []);
+    const managed = data.v2.managedAgents || [];
+    let workingCount = 0;
+    let turboCount = 0;
+    let waitingApprovalCount = 0;
+    let errorCount = 0;
+    for (const m of floorMembers) {
+      if (m.state === 'working' || m.state === 'thinking') {
+        workingCount++;
+        if (m.session?.isTurbo) turboCount++;
+      } else if (m.state === 'waiting_input') {
+        waitingApprovalCount++;
+      } else if (m.state === 'error' || m.state === 'stalled' || m.state === 'timer_stuck') {
+        errorCount++;
+      }
+    }
+    for (const ag of managed) {
+      if (ag.exited) continue;
+      if (ag.state === 'working') workingCount++;
+      else if (ag.state === 'waiting_approval' || ag.state === 'permission') waitingApprovalCount++;
+    }
+    audioEngine.updateSceneContext({
+      workingCount,
+      turboCount,
+      waitingApprovalCount,
+      errorCount,
+      timeScene: getActiveScene().id,
+    });
+    state.radioStatus = audioEngine.getStatus();
+    state.radioPlaying = state.radioStatus.playing;
     // Prune closed PTY xterm instances (keep observed floor members intact!)
     const validPtyIds = [
       ...(data.v2.managedAgents || []).map((a) => a.ptyId),
@@ -5215,9 +5286,45 @@ function bindWorkstationEvents() {
     render();
   });
   document.getElementById('btn-toggle-radio')?.addEventListener('click', () => {
-    state.radioPlaying = audioEngine.toggleRadio();
-    render();
-    showToast(state.radioPlaying ? '🎵 办公室程序化电台已开启' : '⏹ 电台已暂停');
+    const playing = audioEngine.toggleRadio();
+    state.radioPlaying = playing;
+    state._syncedRadioEnabled = playing;
+    state.radioStatus = audioEngine.getStatus();
+    try { localStorage.setItem('anime_radio_enabled', playing ? '1' : '0'); } catch {}
+    if (!state.readOnly) {
+      if (state.v2?.v2Settings) state.v2.v2Settings.radioEnabled = playing;
+      apiPost('/api/v2/settings', { radioEnabled: playing }).catch(() => {});
+    }
+    updateRadioWidgetInPlace(state.radioStatus);
+    showToast(playing ? `🎵 办公室 BGM 已开启 · ${state.radioStatus.moodLabel} (${state.radioStatus.seed})` : '⏹ 办公室 BGM 已暂停');
+  });
+  document.getElementById('btn-cycle-radio-mood')?.addEventListener('click', () => {
+    const nextMood = audioEngine.cycleMood();
+    state.radioStatus = audioEngine.getStatus();
+    if (!state.readOnly) {
+      if (state.v2?.v2Settings) state.v2.v2Settings.radioMood = nextMood;
+      apiPost('/api/v2/settings', { radioMood: nextMood }).catch(() => {});
+    }
+    updateRadioWidgetInPlace(state.radioStatus);
+    showToast(nextMood === 'auto' ? `✨ 电台已切为智能随场景模式（当前：${state.radioStatus.moodLabel}）` : `📻 电台曲风已切为 ${state.radioStatus.moodLabel}`);
+  });
+  document.getElementById('btn-reroll-radio-seed')?.addEventListener('click', () => {
+    const nextSeed = audioEngine.rerollSeed();
+    const patch = { radioSeed: nextSeed };
+    if (!audioEngine.radioPlaying) {
+      audioEngine.startRadio();
+      patch.radioEnabled = true;
+      state._syncedRadioEnabled = true;
+      try { localStorage.setItem('anime_radio_enabled', '1'); } catch {}
+    }
+    state.radioStatus = audioEngine.getStatus();
+    state.radioPlaying = state.radioStatus.playing;
+    if (!state.readOnly) {
+      if (state.v2?.v2Settings) Object.assign(state.v2.v2Settings, patch);
+      apiPost('/api/v2/settings', patch).catch(() => {});
+    }
+    updateRadioWidgetInPlace(state.radioStatus);
+    showToast(`🎲 已切换新曲目种子：${nextSeed}（${state.radioStatus.moodLabel}）`);
   });
 
   // Focus or close agent/shell cards, sidebar rows, & directory resume chips
@@ -6008,10 +6115,15 @@ function bindWorkstationEvents() {
       mcpGroups,
       soundEnabled: Boolean(document.getElementById('set-sound-enabled')?.checked),
       desktopNotifications,
-      radioMood: document.getElementById('set-radio-mood')?.value || 'sunny',
+      radioEnabled: Boolean(document.getElementById('set-radio-enabled')?.checked),
+      radioMood: document.getElementById('set-radio-mood')?.value || 'auto',
       radioSeed: document.getElementById('set-radio-seed')?.value?.trim() || 'ANIME-HQ-2026',
-      radioVolume: Number(document.getElementById('set-radio-vol')?.value || 25) / 100,
+      radioVolume: Number(document.getElementById('set-radio-vol')?.value || 28) / 100,
     };
+    state._syncedRadioEnabled = patch.radioEnabled;
+    try { localStorage.setItem('anime_radio_enabled', patch.radioEnabled ? '1' : '0'); } catch {}
+    if (patch.radioEnabled && !audioEngine.radioPlaying) audioEngine.startRadio();
+    else if (!patch.radioEnabled && audioEngine.radioPlaying) audioEngine.stopRadio();
     await apiPost('/api/v2/settings', patch);
     state.modal = null;
     showToast('⚙️ 工作台设置已即时生效！');
@@ -6044,16 +6156,24 @@ function bindWorkstationEvents() {
   document.getElementById('btn-intro-enter-direct')?.addEventListener('click', async () => {
     const hooks = Boolean(document.getElementById('intro-opt-hooks')?.checked);
     const mcp = Boolean(document.getElementById('intro-opt-mcp')?.checked);
+    const radio = Boolean(document.getElementById('intro-opt-radio')?.checked);
     state.dismissedIntro = true;
-    await apiPost('/api/v2/settings', { introCompleted: true, hooksInstalled: hooks, mcpEnabled: mcp }).catch(() => {});
+    state._syncedRadioEnabled = radio;
+    try { localStorage.setItem('anime_radio_enabled', radio ? '1' : '0'); } catch {}
+    if (radio) audioEngine.startRadio();
+    await apiPost('/api/v2/settings', { introCompleted: true, hooksInstalled: hooks, mcpEnabled: mcp, radioEnabled: radio }).catch(() => {});
     await pollState();
     render();
   });
   document.getElementById('btn-intro-start-tutorial')?.addEventListener('click', async () => {
     const hooks = Boolean(document.getElementById('intro-opt-hooks')?.checked);
     const mcp = Boolean(document.getElementById('intro-opt-mcp')?.checked);
+    const radio = Boolean(document.getElementById('intro-opt-radio')?.checked);
     state.dismissedIntro = true;
-    await apiPost('/api/v2/settings', { introCompleted: true, hooksInstalled: hooks, mcpEnabled: mcp }).catch(() => {});
+    state._syncedRadioEnabled = radio;
+    try { localStorage.setItem('anime_radio_enabled', radio ? '1' : '0'); } catch {}
+    if (radio) audioEngine.startRadio();
+    await apiPost('/api/v2/settings', { introCompleted: true, hooksInstalled: hooks, mcpEnabled: mcp, radioEnabled: radio }).catch(() => {});
     try {
       const res = await apiPost('/api/tutorial/start', {});
       if (res.agent) {
