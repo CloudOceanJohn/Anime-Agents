@@ -440,11 +440,16 @@ export function formatDuration(sec) {
 // 1. Live OS Process Radar
 // ─────────────────────────────────────────────────────────────────────────────
 
-function scanAiProcesses() {
+function emptyLiveByPersona() {
+  return { gemini: [], gpt: [], claude: [], deepseek: [] };
+}
+
+export function scanAiProcesses(platform = process.platform) {
   const procs = [];
   const byPid = new Map();
   try {
-    if (process.platform === 'win32') return { procs, liveByPersona: {} };
+    // win32 has no `ps`; downstream scanners index liveByPersona by persona, so always keep all four keys.
+    if (platform === 'win32') return { procs, liveByPersona: emptyLiveByPersona() };
     const out = execFileSync('ps', ['-axo', 'pid=,ppid=,etime=,comm=,args='], {
       encoding: 'utf8',
       timeout: 2500,
@@ -456,10 +461,10 @@ function scanAiProcesses() {
       byPid.set(Number(m[1]), { pid: Number(m[1]), ppid: Number(m[2]), etime: m[3], comm: m[4], args: m[5] });
     }
   } catch {
-    return { procs, liveByPersona: {} };
+    return { procs, liveByPersona: emptyLiveByPersona() };
   }
 
-  const liveByPersona = { gemini: [], gpt: [], claude: [], deepseek: [] };
+  const liveByPersona = emptyLiveByPersona();
 
   for (const p of byPid.values()) {
     const low = `${p.comm} ${p.args}`.toLowerCase();
@@ -1159,7 +1164,7 @@ function cleanCodexTitle(raw) {
   return String(raw).replace(/^#.*$/gm, '').replace(/\s+/g, ' ').trim().slice(0, 60);
 }
 
-function scanCodexSessions(cfg, now, liveCodexProcs) {
+function scanCodexSessions(cfg, now, liveCodexProcs = []) {
   const sessions = [];
   const cutoffMs = now - cfg.recentHours * 3600 * 1000;
   const indexNames = loadCodexSessionIndex();
@@ -1397,7 +1402,7 @@ function scanCodexSessions(cfg, now, liveCodexProcs) {
 // 5. Claude Code & DeepSeek Scanners (48h Active Projects + Real Token/API Cost!)
 // ─────────────────────────────────────────────────────────────────────────────
 
-function scanClaudeSessions(cfg, now, liveClaudeProcs) {
+function scanClaudeSessions(cfg, now, liveClaudeProcs = []) {
   const sessions = [];
   const base = path.join(HOME, '.claude', 'projects');
   const cutoffMs = now - cfg.recentHours * 3600 * 1000;
@@ -1543,7 +1548,7 @@ function scanClaudeSessions(cfg, now, liveClaudeProcs) {
   return sessions;
 }
 
-function scanDeepSeekSessions(cfg, now, liveDsProcs) {
+function scanDeepSeekSessions(cfg, now, liveDsProcs = []) {
   const sessions = [];
   const cutoffMs = now - cfg.recentHours * 3600 * 1000;
   const searchDirs = [

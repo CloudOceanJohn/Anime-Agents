@@ -34,6 +34,60 @@ const CLAUDE_PROJECTS_DIR = path.join(HOME, '.claude', 'projects');
 const GLOBAL_HOOKS_PATH = path.join(HOME, '.gemini', 'config', 'hooks.json');
 const GLOBAL_MCP_PATH = path.join(HOME, '.gemini', 'config', 'mcp_config.json');
 
+export function resolveBinaryPath(name, extraCandidates = [], {
+  platform = process.platform,
+  pathEnv = process.env.PATH || '',
+  homeDir = HOME,
+  appData = process.env.APPDATA || '',
+  delimiter = platform === 'win32' ? ';' : ':',
+} = {}) {
+  // win32: npm-style global installs expose CLIs as .cmd/.bat shims (no .exe on PATH).
+  // Try .exe first so real native binaries always take precedence over shims.
+  const exts = platform === 'win32' ? ['.exe', '.cmd', '.bat'] : [''];
+  const expandCandidate = (raw) => {
+    if (!raw) return [];
+    const lower = raw.toLowerCase();
+    if (platform === 'win32' && !exts.some((e) => lower.endsWith(e))) {
+      return exts.map((e) => `${raw}${e}`);
+    }
+    return [raw];
+  };
+
+  const baseDirs = platform === 'win32'
+    ? [
+        appData ? path.join(appData, 'npm') : '',
+        path.join(homeDir, '.local', 'bin'),
+        path.join(homeDir, '.npm-global', 'bin'),
+      ].filter(Boolean)
+    : [
+        path.join(homeDir, '.local', 'bin'),
+        path.join(homeDir, '.npm-global', 'bin'),
+        '/opt/homebrew/bin',
+        '/usr/local/bin',
+      ];
+
+  const candidates = [
+    ...extraCandidates.flatMap(expandCandidate),
+    ...baseDirs.flatMap((d) => exts.map((e) => path.join(d, `${name}${e}`))),
+  ].filter(Boolean);
+
+  for (const c of candidates) {
+    try {
+      if (fs.existsSync(c)) return c;
+    } catch {}
+  }
+  const pathDirs = String(pathEnv || '').split(delimiter).filter(Boolean);
+  for (const d of pathDirs) {
+    for (const e of exts) {
+      const full = path.join(d, `${name}${e}`);
+      try {
+        if (fs.existsSync(full)) return full;
+      } catch {}
+    }
+  }
+  return '';
+}
+
 function parseWorkspaceUriToPath(raw) {
   if (!raw) return '';
   const str = String(raw);
@@ -99,7 +153,8 @@ const WING_ORDER = ['gemini', 'claude', 'gpt', 'deepseek'];
 
 function execFileAsync(cmd, args, opts = {}) {
   return new Promise((resolve, reject) => {
-    execFile(cmd, args, { encoding: 'utf8', timeout: 15000, ...opts }, (err, stdout, stderr) => {
+    const winCmdShell = process.platform === 'win32' && /\.(cmd|bat)$/i.test(String(cmd || ''));
+    execFile(cmd, args, { encoding: 'utf8', timeout: 15000, ...(winCmdShell ? { shell: true } : {}), ...opts }, (err, stdout, stderr) => {
       if (err) {
         err.stdout = stdout;
         err.stderr = stderr;
@@ -237,27 +292,7 @@ export class AgyRuntime extends EventEmitter {
   }
 
   _resolveBinary(name, extraCandidates = []) {
-    const ext = process.platform === 'win32' ? '.exe' : '';
-    const candidates = [
-      ...extraCandidates,
-      path.join(HOME, '.local', 'bin', `${name}${ext}`),
-      path.join(HOME, '.npm-global', 'bin', `${name}${ext}`),
-      `/opt/homebrew/bin/${name}${ext}`,
-      `/usr/local/bin/${name}${ext}`,
-    ].filter(Boolean);
-    for (const c of candidates) {
-      try {
-        if (fs.existsSync(c)) return c;
-      } catch {}
-    }
-    const pathDirs = (process.env.PATH || '').split(path.delimiter);
-    for (const d of pathDirs) {
-      const full = path.join(d, `${name}${ext}`);
-      try {
-        if (fs.existsSync(full)) return full;
-      } catch {}
-    }
-    return '';
+    return resolveBinaryPath(name, extraCandidates);
   }
 
   _resolveAgyBinary() {

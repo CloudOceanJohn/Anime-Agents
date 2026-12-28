@@ -137,6 +137,8 @@ npx agy-anime-plugins
 | **Claude 组** | **Claude 娘** *（焦糖橙发雏菊典籍少女）* | Claude Code（`claude`，`~/.claude/projects/`） | 真终端启动 & `claude --resume` 续聊、48h Token/花费、实时 TPS、工具动作、进门上工位 |
 | **DeepSeek 组** | **小肥鱼** *（深海靛蓝鲸鱼女仆）* | DeepSeek CLI / DSH / OpenCode | 真终端启动、48h Token/花费、实时 TPS、工具动作 |
 
+> **Windows 说明**：Windows 11 下已原生支持自动识别 npm 全局安装的 `.cmd` / `.bat` shim 及 `.exe` 可执行文件，工作台内通过 PTY 启动的员工与 macOS / Linux 完全一致；由于 Windows 没有 `ps` 命令，外部进程雷达仅支持 macOS / Linux（外部启动的会话依然会通过本地轨迹文件正常扫描显示）。
+
 ---
 
 ## 🚀 快速开始

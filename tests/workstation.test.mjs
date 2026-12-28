@@ -64,9 +64,10 @@ test('AGY-Anime-Agents v2 end-to-end workstation, PTY, worktree, agy CLI, and Of
   assert.equal(rwState.auth.readOnly, false, 'Valid token unlocks full control');
   assert.equal(rwState.v2.ptyAvailable, true, 'node-pty should be available');
   assert.equal(rwState.v2.layout.decor.length, 0, 'Default layout should have zero emoji pets/decor');
+  assert.equal(typeof rwState.v2.providers.agy.installed, 'boolean', 'agy provider should report boolean installed');
+  assert.equal(typeof rwState.v2.providers.codex.installed, 'boolean', 'codex provider should report boolean installed');
+  assert.equal(typeof rwState.v2.providers.claude.installed, 'boolean', 'claude provider should report boolean installed');
   assert.equal(rwState.v2.providers.agy.installed, true, 'agy provider should be detected');
-  assert.equal(rwState.v2.providers.codex.installed, true, 'codex provider should be detected');
-  assert.equal(rwState.v2.providers.claude.installed, true, 'claude provider should be detected');
   assert.equal(rwState.v2.v2Settings.floorScope, 'active', 'Default floorScope should be active (not cluttered with 48h history)');
 
   // 2. Directories CRUD

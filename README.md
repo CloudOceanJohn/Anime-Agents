@@ -137,6 +137,8 @@ Click any department tab or patrolling Squad Lead to enter her full-screen visua
 | **Claude** | **Claude-chan** *(Caramel-Orange Tome Maiden)* | Claude Code (`claude`, `~/.claude/projects/`) | Live PTY Launch & `claude --resume`, 48h Tokens & Cost, Live TPS, Tool Actions, Doorway Walk-In |
 | **DeepSeek** | **DeepSeek-chan** *(Indigo Whale Maid)* | DeepSeek CLI / DSH / OpenCode | Live PTY Launch, 48h Tokens & Cost, Live TPS, Tool Actions |
 
+> **Windows Note:** Global npm CLI shims (`.cmd` / `.bat`) are resolved automatically alongside `.exe` binaries on Windows 11, and agents launched inside the workstation PTY runtime are tracked identically to macOS/Linux. External OS process radar (`ps`) is Unix-only, so CLI processes started outside the workstation won't show the external "process online" badge on Windows (their local session transcripts still sync normally).
+
 ---
 
 ## 🚀 Quick Start
