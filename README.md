@@ -8,7 +8,7 @@
 
 [![npm agy-anime-agents](https://img.shields.io/npm/v/agy-anime-agents?label=npx%20agy-anime-agents&logo=npm&color=ec4899&style=flat)](https://www.npmjs.com/package/agy-anime-agents)
 [![npm agy-anime-plugins](https://img.shields.io/npm/v/agy-anime-plugins?label=npx%20agy-anime-plugins&logo=npm&color=8b5cf6&style=flat)](https://www.npmjs.com/package/agy-anime-plugins)
-[![Multi-CLI](https://img.shields.io/badge/Multi--AI-Gemini%20(agy)%20%C2%B7%20Codex%20%C2%B7%20Claude%20%C2%B7%20DeepSeek-0ea5e9?style=flat)](#supported-ai-agents)
+[![Multi-CLI](https://img.shields.io/badge/Multi--AI-Gemini%20%28agy%29%20%C2%B7%20Codex%20%C2%B7%20Claude%20%C2%B7%20DeepSeek-0ea5e9?style=flat)](#supported-ai-agents)
 [![stars](https://img.shields.io/github/stars/CloudOceanJohn/Anime-Agents?logo=github&color=0183ff&style=flat)](https://github.com/CloudOceanJohn/Anime-Agents/stargazers)
 [![license](https://img.shields.io/github/license/CloudOceanJohn/Anime-Agents?color=10b981&style=flat)](LICENSE)
 
@@ -150,6 +150,9 @@ Requires **Node.js `>= 20`** and at least one supported local AI CLI ([Antigravi
 ```bash
 # Instant zero-install launch from npm
 npx agy-anime-agents
+
+# Or run the latest main branch directly (includes Windows 11 .cmd/.bat CLI fix & Office Radio v2 BGM)
+npx github:CloudOceanJohn/Anime-Agents
 
 # Custom port or Tailscale / LAN remote access
 npx agy-anime-agents --port 18920 --allowed-host my-mac.my-tailnet.ts.net
