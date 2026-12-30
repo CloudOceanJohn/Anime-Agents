@@ -42,8 +42,8 @@ Both editions share our hand-crafted **32-desk 2.5D anime HQ maps (Sunny / Sunse
 
 | Edition | One-Command `npx` Launch | Best For | Key Capabilities |
 | :--- | :--- | :--- | :--- |
-| **⚡ Agent Workstation Mode**<br/>[`agy-anime-agents`](https://www.npmjs.com/package/agy-anime-agents) `v2.0.0` | `npx agy-anime-agents` | **Interactive Multi-AI Command Center** (daily driving `agy`, `codex`, `claude`, `deepseek` in one cockpit) | Pick anime characters (`▴`) & customize outfits (`🎭`) · Spawn live embedded `xterm.js` PTY terminals for all 4 CLIs · Watch new agents **walk in through the entrance door** (`🚪 进门上工位`) · 1-click native conversation resume (`agy --conversation` / `codex resume` / `claude --resume`) · Git Worktrees · Clickable PC Shells · 21-tool Anime Office MCP |
-| **🧩 Antigravity Plugin Mode**<br/>[`agy-anime-plugins`](https://www.npmjs.com/package/agy-anime-plugins) `v1.0.0` | `npx agy-anime-plugins`<br/>*(or Antigravity Sidebar Plugin in [`agents-plugins/`](agents-plugins/))* | **Zero-Dependency Antigravity Native Sidebar & Live Monitoring Wall** | Opens natively inside Google Antigravity's sidebar or auxiliary pane as an MCP App · Zero runtime npm dependencies · Hooks-first + SSE `< 150ms` live `t/s` speed & tool actions · 4 Squad Lead Memorial Lobbies · 48h `0.000000`-diff Glass KPI boards · QR Mobile Remote Monitor |
+| **⚡ Agent Workstation Mode**<br/>[`agy-anime-agents`](https://www.npmjs.com/package/agy-anime-agents) `v2.0.1` | `npx agy-anime-agents` | **Interactive Multi-AI Command Center** (daily driving `agy`, `codex`, `claude`, `deepseek` in one cockpit) | Pick anime characters (`▴`) & customize outfits (`🎭`) · Spawn live embedded `xterm.js` PTY terminals for all 4 CLIs · Watch new agents **walk in through the entrance door** (`🚪 进门上工位`) · 1-click native conversation resume (`agy --conversation` / `codex resume` / `claude --resume`) · Git Worktrees · Clickable PC Shells · 21-tool Anime Office MCP |
+| **🧩 Antigravity Plugin Mode**<br/>[`agy-anime-plugins`](https://www.npmjs.com/package/agy-anime-plugins) `v1.0.1` | `npx agy-anime-plugins`<br/>*(or Antigravity Sidebar Plugin in [`agents-plugins/`](agents-plugins/))* | **Zero-Dependency Antigravity Native Sidebar & Live Monitoring Wall** | Opens natively inside Google Antigravity's sidebar or auxiliary pane as an MCP App · Zero runtime npm dependencies · Hooks-first + SSE `< 150ms` live `t/s` speed & tool actions · 4 Squad Lead Memorial Lobbies · 48h `0.000000`-diff Glass KPI boards · QR Mobile Remote Monitor |
 
 ```bash
 # ⚡ Launch the v2 Interactive Multi-AI Agent Workstation (recommended!)
@@ -145,20 +145,17 @@ Click any department tab or patrolling Squad Lead to enter her full-screen visua
 
 Requires **Node.js `>= 20`** and at least one supported local AI CLI ([Antigravity CLI `agy`](https://antigravity.google/docs/getting-started), `codex`, `claude`, or `deepseek`).
 
-### 1. Run Agent Workstation Mode (`v2.0.0`, Recommended)
+### 1. Run Agent Workstation Mode (`v2.0.1`, Recommended)
 
 ```bash
-# Instant zero-install launch from npm
-npx agy-anime-agents
-
-# Or run the latest main branch directly (includes Windows 11 .cmd/.bat CLI fix & Office Radio v2 BGM)
-npx github:CloudOceanJohn/Anime-Agents
+# Instant zero-install launch from npm (includes Windows 11 CLI shim fix & Office Radio v2 BGM)
+npx agy-anime-agents@latest
 
 # Custom port or Tailscale / LAN remote access
 npx agy-anime-agents --port 18920 --allowed-host my-mac.my-tailnet.ts.net
 ```
 
-### 2. Run Antigravity Plugin / Lightweight Monitoring Mode (`v1.0.0`)
+### 2. Run Antigravity Plugin / Lightweight Monitoring Mode (`v1.0.1`)
 
 ```bash
 # Instant standalone browser HQ from npm (zero runtime dependencies)

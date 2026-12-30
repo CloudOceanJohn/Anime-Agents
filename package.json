@@ -1,6 +1,6 @@
 {
   "name": "agy-anime-agents",
-  "version": "2.0.0",
+  "version": "2.0.1",
   "private": false,
   "type": "module",
   "description": "Anime Agents (AGY-Anime-Agents v2) — Interactive 2.5D anime multi-AI workstation & npx command center for Google Antigravity CLI (agy), OpenAI Codex, Claude Code, and DeepSeek: live xterm.js PTY terminals, doorway walk-in animation, native conversation resume, Git worktrees, PC shells, Anime Office MCP, context/quota bars, office radio, and mobile remote control.",

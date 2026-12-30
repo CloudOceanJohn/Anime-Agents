@@ -6,7 +6,7 @@
 
 <div align="center">
 
-[![version](https://img.shields.io/badge/version-v1.0.0-6366f1?style=flat)](https://github.com/CloudOceanJohn/Anime-Agents/releases)
+[![version](https://img.shields.io/badge/version-v1.0.1-6366f1?style=flat)](https://github.com/CloudOceanJohn/Anime-Agents/releases)
 [![Antigravity](https://img.shields.io/badge/Antigravity-Native%20MCP%20App-0ea5e9?style=flat)](#antigravity-native-plugin)
 [![npm](https://img.shields.io/npm/v/agy-anime-plugins?logo=npm&color=ec4899&style=flat)](https://www.npmjs.com/package/agy-anime-plugins)
 [![stars](https://img.shields.io/github/stars/CloudOceanJohn/Anime-Agents?logo=github&color=0183ff&style=flat)](https://github.com/CloudOceanJohn/Anime-Agents/stargazers)

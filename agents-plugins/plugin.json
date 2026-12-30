@@ -1,7 +1,7 @@
 {
   "name": "agy-anime-office",
   "displayName": "AGY-Anime-Agents",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "AGY-Anime-Agents — 原生 Google Antigravity 二次元多 AI 监工大厂总部（Antigravity / Codex / Claude Code / DeepSeek）：Hooks+SSE 毫秒级工具动作联动（读代码/改代码/跑终端/等同意）、近 12h 最活跃子代理 JOJO 替身特效（ゴゴゴ）、手绘玻璃 KPI 看板、零卡墙物理寻路与 npx 一键启动。",
   "logo": "assets/logo.png",
   "author": {

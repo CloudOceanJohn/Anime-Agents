@@ -2,6 +2,21 @@
 
 All notable changes to **Anime Agents** (`AGY-Anime-Agents`) are documented here.
 
+## [2.0.1] - 2026-12-30
+
+### Fixed
+- **Windows 11 CLI shim detection & scanner safety (#1)** — `resolveBinaryPath()` now resolves `.exe` → `.cmd` → `.bat` shims across `PATH` and `%APPDATA%\npm` (with `shell: true` for `.cmd`/`.bat` probes), and `scanAiProcesses()` safely returns all four persona arrays on `win32` in both `agy-anime-agents@2.0.1` and `agy-anime-plugins@1.0.1`.
+- **npm repository & homepage links** — Updated published npm metadata for both `agy-anime-agents` and `agy-anime-plugins` to point to `https://github.com/CloudOceanJohn/Anime-Agents`.
+- **Docs & badges** — Escaped parentheses in the Multi-CLI shields.io badge URL and added Mainland China `npmmirror` registry guidance.
+
+### Improved
+- **Office Radio v2 BGM Overhaul (#2)** — Rebuilt `web/src/audio-engine.js` around an `AudioContext.currentTime` 160ms look-ahead scheduler with 5-voice synthesis (warm pad, bass, drum kit, arpeggio, seeded lead), 8-bar A/B sections with turnaround fills, scene-aware `Auto` mood switching, chime ducking, persistent auto-resume, and a frosted-glass Now Playing mini radio widget.
+
+## [2.0.0] - 2026-12-22
+
+- Launched **Agent Workstation Mode (`npx agy-anime-agents`)**: interactive 2.5D multi-AI cockpit with embedded `@lydell/node-pty` + `xterm.js` terminals, doorway walk-in animation, character roster picker & Wardrobe Studio (BYOC), 1-click native conversation resume (`agy` / `codex` / `claude`), isolated Git worktrees, clickable host PC shells, and 21-tool Anime Office MCP.
+- Published standalone v1 plugin edition as `agy-anime-plugins` (`agents-plugins/`).
+
 ## [1.0.0] - 2026-12-21
 
 Initial public open-source release of **Anime Agents** (`AGY-Anime-Agents`).

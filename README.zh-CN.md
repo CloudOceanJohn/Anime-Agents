@@ -42,8 +42,8 @@
 
 | 版本形态 | 一键 `npx` 启动命令 | 适用场景 | 核心亮点 |
 | :--- | :--- | :--- | :--- |
-| **⚡ Agent 交互工作台模式**<br/>[`agy-anime-agents`](https://www.npmjs.com/package/agy-anime-agents) `v2.0.0` | `npx agy-anime-agents` | **全功能多 AI 生产力驾驶舱**（日常一站式指挥 `agy` / `codex` / `claude` / `deepseek`） | **`▴` 点选角色出战** + **`🎭` 角色换装与抠图工坊** · 四大模型内嵌 `xterm.js` 真终端 · 派活后员工从**大门口走进工位**（`🚪 进门上工位`） · 点人/点目录原生续聊（`agy --conversation` / `codex resume` / `claude --resume`） · Git Worktree 隔离 · 空电脑直开 PC Shell · 21 工具 Anime Office MCP |
-| **🧩 Antigravity 插件模式**<br/>[`agy-anime-plugins`](https://www.npmjs.com/package/agy-anime-plugins) `v1.0.0` | `npx agy-anime-plugins`<br/>*（或直接安装 [`agents-plugins/`](agents-plugins/) 为原生侧边栏插件）* | **零依赖 Antigravity 原生侧边栏 & 副屏/手机实时监工大屏** | 原生嵌入 Google Antigravity 侧边栏 / 辅助窗格（MCP App） · 零第三方运行时依赖 · Hooks + SSE `< 150ms` 毫秒级实时测速与工具动作 · 四大组长二游纪念大厅 · 48h `0.000000` 零误差玻璃 KPI · 手机扫码远程监工 |
+| **⚡ Agent 交互工作台模式**<br/>[`agy-anime-agents`](https://www.npmjs.com/package/agy-anime-agents) `v2.0.1` | `npx agy-anime-agents` | **全功能多 AI 生产力驾驶舱**（日常一站式指挥 `agy` / `codex` / `claude` / `deepseek`） | **`▴` 点选角色出战** + **`🎭` 角色换装与抠图工坊** · 四大模型内嵌 `xterm.js` 真终端 · 派活后员工从**大门口走进工位**（`🚪 进门上工位`） · 点人/点目录原生续聊（`agy --conversation` / `codex resume` / `claude --resume`） · Git Worktree 隔离 · 空电脑直开 PC Shell · 21 工具 Anime Office MCP |
+| **🧩 Antigravity 插件模式**<br/>[`agy-anime-plugins`](https://www.npmjs.com/package/agy-anime-plugins) `v1.0.1` | `npx agy-anime-plugins`<br/>*（或直接安装 [`agents-plugins/`](agents-plugins/) 为原生侧边栏插件）* | **零依赖 Antigravity 原生侧边栏 & 副屏/手机实时监工大屏** | 原生嵌入 Google Antigravity 侧边栏 / 辅助窗格（MCP App） · 零第三方运行时依赖 · Hooks + SSE `< 150ms` 毫秒级实时测速与工具动作 · 四大组长二游纪念大厅 · 48h `0.000000` 零误差玻璃 KPI · 手机扫码远程监工 |
 
 ```bash
 # ⚡ 一键启动 v2 全功能交互式多模型 Agent 工作台（强烈推荐！）
@@ -148,14 +148,11 @@ npx agy-anime-plugins
 ### 方式一：一键启动 v2 Agent 交互工作台（推荐）
 
 ```bash
-# 零安装直接从 npm 官方源运行
-npx agy-anime-agents
+# 零安装直接从 npm 官方源运行（已含 Win11 .cmd/.bat 修复与新版办公室电台 BGM）
+npx agy-anime-agents@latest
 
 # 国内网络较慢时，可使用淘宝 npmmirror 镜像加速
-npx --registry=https://registry.npmmirror.com agy-anime-agents
-
-# 抢先体验 main 最新版（已含 Windows 11 .cmd/.bat 修复与新版办公室电台 BGM）
-npx github:CloudOceanJohn/Anime-Agents
+npx --registry=https://registry.npmmirror.com agy-anime-agents@latest
 
 # 指定端口或搭配 Tailscale / 局域网远程访问
 npx agy-anime-agents --port 18920 --allowed-host my-mac.my-tailnet.ts.net
